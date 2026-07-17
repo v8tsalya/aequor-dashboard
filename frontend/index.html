@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aequor Recruitment — Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="aequor-logo.png" alt="logo" />
+        </div>
+        <nav>
+          <button data-view="overview" class="active">Overview</button>
+          <button data-view="jobs">Jobs</button>
+          <button data-view="candidates">Candidates</button>
+          <button data-view="submissions">Submissions</button>
+        </nav>
+        <footer>© Aequor</footer>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <h1>Aequor Recruitment Dashboard</h1>
+          <div class="actions"></div>
+        </header>
+
+        <section id="view-overview" class="page view">
+          <div class="kpis">
+            <div class="kpi"><div class="label">Open Jobs</div><div id="openJobs" class="value">0</div></div>
+            <div class="kpi"><div class="label">Fill Rate</div><div id="fillRate" class="value">0%</div></div>
+            <div class="kpi"><div class="label">Candidates</div><div id="timeToFill" class="value">0</div></div>
+            <div class="kpi"><div class="label">Submissions</div><div id="placements" class="value">0</div></div>
+          </div>
+
+          <div class="charts">
+            <div class="chart-card">
+              <h3>Monthly Hiring Trend</h3>
+              <canvas id="chart-monthly"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Submission Funnel</h3>
+              <canvas id="chart-funnel"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Top Recruiters</h3>
+              <canvas id="chart-recruiter"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Top Clients</h3>
+              <canvas id="chart-client"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Jobs by Status</h3>
+              <canvas id="chart-status"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Jobs by City</h3>
+              <canvas id="chart-city"></canvas>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <input id="searchInput" placeholder="Reference / Title / Client" />
+            <select id="recruiterFilter"><option value="">All Recruiters</option></select>
+            <select id="clientFilter"><option value="">All Clients</option></select>
+            <select id="statusFilter"><option value="">All Statuses</option></select>
+            <select id="monthFilter"><option value="">All Months</option></select>
+          </div>
+
+        </section>
+
+        <section id="view-jobs" class="page view">
+          <h2>Jobs</h2>
+          <div class="table-wrap"><table id="jobsTable"><thead><tr><th>Ref</th><th>Title</th><th>Client</th><th>City</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </section>
+
+        <section id="view-candidates" class="page view">
+          <h2>Candidates</h2>
+          <div class="table-wrap">
+            <div class="table-controls">
+              <input id="candidateSearch" placeholder="Search candidates by name, email, phone or city" />
+            </div>
+            <table id="candidatesTable"><thead><tr><th>First</th><th>Last</th><th>Email</th><th>Phone</th><th>City</th></tr></thead><tbody></tbody></table>
+          </div>
+        </section>
+
+        <section id="view-submissions" class="page view">
+          <h2>Submissions</h2>
+          <div class="table-wrap"><table id="submissionsTable"><thead><tr><th>ID</th><th>Job</th><th>Candidate</th><th>Recruiter</th><th>Status</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+        </section>
+
+        <footer class="main-footer">Data powered by Neon PostgreSQL</footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
