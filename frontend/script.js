@@ -1,5 +1,5 @@
 // event listeners are attached in setupUI()
-const API = "http://127.0.0.1:3001";
+const API = "https://aequor-dashboard.onrender.com";
 
 let jobs = [];
 let candidates = [];
